@@ -1,16 +1,16 @@
-# [Project Title]
+# [Fetch population of user given region]
 
-A brief one- or two-sentence description of what this program does.
+Program accepts a region via input from user, validates it against valid regions and calls the api to find the countries.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the [RESTCountries](https://api.restcountries.com/countries/v5) API.
 
 ## Installation
 
 1. Clone this repository:
    ```bash
-   git clone https://github.com/your-username/python-intro-final-project.git
+   git clone https://github.com/bijieliza/python-intro-final-project.git
    cd python-intro-final-project
    ```
 
@@ -32,11 +32,8 @@ This project uses the [API Name](https://api-url-here.com) API.
 python main.py
 ```
 
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+Accepts a region via input, validates it against valid regions, and prints a message "Invalid region entered." on bad input
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
-
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+- **Look up by name** — enter a name of the region to see details for one specific record
