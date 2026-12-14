@@ -37,3 +37,9 @@ Accepts a region via input, validates it against valid regions, and prints a mes
 ## CLI Interactions
 
 - **Look up by name** — enter a name of the region to see details for one specific record
+
+## Visualization
+
+The chart answers the question: which countries in Asia have the largest populations? The data shows that countries like India and China have much larger populations than other countries in the region. I chose a bar chart because it makes comparing population sizes across countries easy.
+
+## Video Link : https://youtu.be/fUanQmVPACw

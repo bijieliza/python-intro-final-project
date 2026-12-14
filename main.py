@@ -1,5 +1,6 @@
 import os
 import requests
+import matplotlib.pyplot as plt
 
 BASE_URL = "https://api.restcountries.com/countries/v5"
 
@@ -48,14 +49,16 @@ def process_countries(data):
     objects = data.get("data", {}).get("objects", [])
 
     for country in objects:
+        #print(objects)
         countries.append({
-            "name": country.get("name"),
-            "capital": country.get("capital"),
+            "name":  country.get("names", {}).get("common", "N/A"),
+            "capital": country.get("capitals", [{}])[0].get("name", "N/A")
+               if country.get("capitals") else "N/A",
             "region": country.get("region"),
             "population": country.get("population"),
             "area": country.get("area")
         })
-
+  
     return countries
 
 def display_countries(countries):
@@ -71,13 +74,39 @@ def display_countries(countries):
 
     for country in countries:
         print(
-            f"{country['name']} — "
+            f"Name:{country['name']} |"
                         f"Capital: {country['capital']} | "
                         f"Region: {country['region']} | "
-                        f"Population: {country['population']:,}"
+                        f"Population: {country['population'] :,} "
+                        
+                        
         )
 
 
+
+def create_population_chart(countries):
+    # Sort by population (largest first)
+    sorted_countries = sorted(
+        countries,
+        key=lambda country: country["population"],
+        reverse=True
+    )[:10]
+
+    names = [country["name"] for country in sorted_countries]
+    populations = [country["population"] for country in sorted_countries]
+
+    plt.figure(figsize=(10, 6))
+    plt.bar(names, populations)
+
+    plt.title("Top 10 Asian Countries by Population")
+    plt.xlabel("Country")
+    plt.ylabel("Population")
+
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    plt.savefig("population_chart.png")
+    plt.close()
+    print("Chart saved as population_chart.png")
 def main():
     print("=== Country Lookup Tool ===")
 
@@ -97,12 +126,14 @@ def main():
         print("Invalid region entered.")
         return
 
-    raw_data = fetch_countries(region)
+    data = fetch_countries(region)
 
-    countries = process_countries(raw_data)
+    countries = process_countries(data)
 
     display_countries(countries)
-
-
+    if region.lower() =='asia':
+        create_population_chart(countries)
+    else:
+        print("no chart is created")
 if __name__ == "__main__":
     main()
